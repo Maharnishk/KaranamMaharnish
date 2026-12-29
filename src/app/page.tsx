@@ -3,6 +3,21 @@ import { ProjectIndex } from "@/components/project-index";
 import { PROJECTS } from "@/content/projects";
 import { FOCUS_DISCIPLINES, NOW_DATA, SITE_PROFILE } from "@/content/site";
 
+const personLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: SITE_PROFILE.fullName,
+  alternateName: SITE_PROFILE.name,
+  jobTitle: SITE_PROFILE.role,
+  description: SITE_PROFILE.positioningHeadline,
+  email: `mailto:${SITE_PROFILE.email}`,
+  alumniOf: { "@type": "CollegeOrUniversity", name: "S.R.M University" },
+  sameAs: SITE_PROFILE.socialLinks
+    .map((link) => link.href)
+    .filter((href): href is string => Boolean(href)),
+  knowsAbout: FOCUS_DISCIPLINES.map((area) => area.name),
+};
+
 export default function HomePage() {
   const featuredProjects = PROJECTS.filter((p) => p.featured);
 
@@ -173,6 +188,10 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }}
+      />
     </>
   );
 }

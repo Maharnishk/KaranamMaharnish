@@ -6,6 +6,12 @@ export const metadata: Metadata = {
   title: "Contact",
   description:
     "Zero-backend contact channels, direct email, and public profiles.",
+  openGraph: {
+    title: "Contact | Maharnish",
+    description:
+      "Let's connect: internships, open-source collaborations, and research discussions around cybersecurity, software, and systems engineering.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
+  },
 };
 
 export default function ContactPage() {
@@ -34,18 +40,16 @@ export default function ContactPage() {
         <div className="lg:col-span-7">
           <dl className="divide-y divide-hairline border-y border-hairline">
             <div className="flex flex-col gap-3 py-6 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <dt className="type-meta text-ink-muted">Email</dt>
-                <dd className="mt-1 text-base">
-                  <a
-                    href={`mailto:${SITE_PROFILE.email}`}
-                    className="text-ink underline underline-offset-4 hover:text-signal"
-                  >
-                    {SITE_PROFILE.email}
-                  </a>
-                </dd>
-              </div>
-              <CopyEmailButton email={SITE_PROFILE.email} />
+              <dt className="type-meta text-ink-muted">Email</dt>
+              <dd className="flex flex-wrap items-center gap-4 text-base">
+                <a
+                  href={`mailto:${SITE_PROFILE.email}`}
+                  className="text-ink underline underline-offset-4 hover:text-signal"
+                >
+                  {SITE_PROFILE.email}
+                </a>
+                <CopyEmailButton email={SITE_PROFILE.email} />
+              </dd>
             </div>
 
             {SITE_PROFILE.socialLinks.map((link) => (

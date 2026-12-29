@@ -37,7 +37,7 @@ export const PROJECTS: readonly ProjectEntry[] = [
         },
         {
           id: "process",
-          label: "Processing & provenance",
+          label: "Processing",
           detail:
             "Ingested events are processed and normalized while keeping their source context intact.",
           boundary: "pre",
@@ -170,7 +170,7 @@ export const PROJECTS: readonly ProjectEntry[] = [
         },
         {
           id: "intel",
-          label: "Intelligence collection",
+          label: "Intel collection",
           detail:
             "Domain analysis and intelligence enrichment gather signals from multiple sources.",
           boundary: "pre",
@@ -240,7 +240,7 @@ export const PROJECTS: readonly ProjectEntry[] = [
         },
         {
           id: "encrypt",
-          label: "Authenticated encryption",
+          label: "Encryption layer",
           detail:
             "AES-256-GCM authenticated encryption provides the shared cryptographic layer.",
           boundary: "post",

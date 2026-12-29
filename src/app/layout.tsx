@@ -30,13 +30,43 @@ const ibmPlexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+
 export const metadata: Metadata = {
+  // Set NEXT_PUBLIC_SITE_URL in Phase 6 once the production domain is chosen.
+  // Until then absolute URLs (sitemap, OG) stay unconfigured rather than wrong.
+  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
   title: {
-    default: "Maharnish — Digital Portfolio",
+    default: "Maharnish — Cybersecurity Engineering Student",
     template: "%s | Maharnish",
   },
   description:
-    "B.Tech Cyber Security student focused on software engineering, cybersecurity, secure systems engineering, and open-source development.",
+    "Maharnish is a cybersecurity engineering student exploring security engineering, software, systems, and AI security through independent projects. Security is an engineering problem.",
+  authors: [{ name: "Karanam Maharnish", url: "https://github.com/Maharnishk" }],
+  applicationName: "Maharnish Portfolio",
+  openGraph: {
+    type: "website",
+    siteName: "Maharnish",
+    locale: "en_US",
+    title: "Maharnish — Cybersecurity Engineering Student",
+    description:
+      "Cybersecurity engineering student exploring security engineering, software, systems, and AI security. Security is an engineering problem.",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Maharnish — security is an engineering problem.",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Maharnish — Cybersecurity Engineering Student",
+    description:
+      "Cybersecurity engineering student exploring security engineering, software, systems, and AI security. Security is an engineering problem.",
+    images: ["/og-image.png"],
+  },
 };
 
 const THEME_INIT = `try{var t=window.localStorage.getItem("maharnish-theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t}}catch(e){}`;

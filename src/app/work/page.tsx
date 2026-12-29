@@ -6,6 +6,12 @@ export const metadata: Metadata = {
   title: "Work",
   description:
     "Editorial archive of software engineering, cybersecurity, systems, and open-source projects.",
+  openGraph: {
+    title: "Work | Maharnish",
+    description:
+      "ORBITAL, reclaim, PhishDec, and SteganoTool — independent cybersecurity and software projects with engineering case studies.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
+  },
 };
 
 export default function WorkPage() {

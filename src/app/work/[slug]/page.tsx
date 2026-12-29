@@ -17,6 +17,12 @@ export async function generateMetadata({
   return {
     title: project.title,
     description: project.thesis,
+    openGraph: {
+      title: `${project.title} | Maharnish`,
+      description: project.thesis,
+      type: "article",
+      images: [{ url: "/og-image.png", width: 1200, height: 630 }],
+    },
   };
 }
 

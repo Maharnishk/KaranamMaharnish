@@ -40,6 +40,10 @@ export function SiteHeader() {
 
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    const background = document.querySelectorAll<HTMLElement>("main, footer");
+    background.forEach((el) => {
+      el.inert = true;
+    });
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -66,6 +70,9 @@ export function SiteHeader() {
     window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
+      background.forEach((el) => {
+        el.inert = false;
+      });
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [menuOpen]);

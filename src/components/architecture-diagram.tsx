@@ -129,18 +129,8 @@ export function ArchitectureDiagram({
             return (
               <g
                 key={node.id}
-                role="button"
-                tabIndex={0}
-                aria-label={`Inspect stage 0${idx + 1}: ${node.label}`}
-                aria-pressed={selected}
                 onClick={() => setActiveStep(idx)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    setActiveStep(idx);
-                  }
-                }}
-                className="cursor-pointer outline-none"
+                className="cursor-pointer"
               >
                 <rect
                   x={cx - 64}

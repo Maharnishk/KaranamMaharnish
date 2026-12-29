@@ -51,7 +51,6 @@ export function ThemeToggle() {
       type="button"
       onClick={handleToggle}
       aria-pressed={theme === "dark"}
-      aria-label={`Switch to ${theme === "light" ? "graphite dark" : "warm archival light"} theme`}
       className="type-nav inline-flex min-h-9 items-center gap-2 border border-hairline px-2.5 py-1.5 text-ink-secondary transition-colors duration-150 hover:border-ink hover:text-ink"
     >
       <span

@@ -78,3 +78,9 @@ paint, so a persisted dark choice does not flash light on reload. `ThemeToggle` 
 
 Vercel-compatible (static/SSG). Deployment is a later phase — no auto-deploy is configured here.
 Primary branch: `main`. Remote: `origin` → `github.com/Maharnishk/KaranamMaharnish`.
+
+Set `NEXT_PUBLIC_SITE_URL` (e.g. `https://your-domain`) in the deployment environment once the
+production domain is chosen (Phase 6): it enables `metadataBase` absolute URLs, `sitemap.xml`
+(published routes only; Writing excluded), and the canonical sitemap reference in `robots.txt`.
+Until it is set, no sitemap is generated and no domain is assumed. No other environment variables
+are required; there are no secrets in this zero-backend site.

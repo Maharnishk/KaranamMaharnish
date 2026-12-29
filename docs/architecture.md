@@ -69,9 +69,20 @@ sits immediately after `<body>`, before the header.)
 Server-rendered default is `light`; `suppressHydrationWarning` is set on `<html>`, and `ThemeToggle`
 syncs its state from the applied theme on mount.
 
-CSP note: no CSP header is set yet. The script content is deterministic; its SHA-256 hash is
-`sha256-TfnAAvG4maqDsIbpN9uCf+FIMp0zkKkvGX7aU1tWilM=`. A future restrictive CSP should allow this
-hash in `script-src` instead of `'unsafe-inline'`. If the script text changes, recompute the hash.
+CSP note: no CSP header is enforced yet. The script content is deterministic; its SHA-256 hash is
+`sha256-TfnAAvG4maqDsIbpN9uCf+FIMp0zkKkvGX7aU1tWilM=` (verified byte-for-byte against the source).
+Phase 5 tested a candidate policy in `Content-Security-Policy-Report-Only` mode against the
+production build: the theme script passed via its hash and styles/fonts/images/connect produced
+no violations, but Next.js emits per-page inline flight-data scripts with unique hashes
+(40 violations across 3 inspected routes). A static hash allowlist therefore cannot cover
+Next's inline scripts; enforcing `script-src 'self'` + theme hash would break hydration, and
+`'unsafe-inline'` would defeat the purpose. Follow-up options for Phase 6: (a) nonce-based CSP
+via middleware — forces dynamic rendering and loses static CDN caching; (b) accept
+`script-src 'self' 'unsafe-inline'` with the remaining directives locked down; (c) revisit if a
+future Next.js release emits externalized flight data. The tested candidate policy was:
+`default-src 'self'; script-src 'self' 'sha256-…'; style-src 'self'; img-src 'self' data:;
+font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self';
+frame-ancestors 'none'; form-action 'self'`.
 
 ## Security headers (`next.config.ts`)
 
@@ -83,9 +94,12 @@ hash in `script-src` instead of `'unsafe-inline'`. If the script text changes, r
 ## Accessibility notes
 
 Skip-to-content link; active-route `aria-current`; Index dialog traps Tab/Shift+Tab, closes on Escape,
-locks body scroll, returns focus to the trigger on Close/Escape (navigation links simply close);
-project rows use `aria-expanded`/`aria-controls`; diagram nodes are keyboard-operable buttons with an
-`aria-live="polite"` readout and a text-equivalent mobile layout; copy feedback uses `aria-live`.
+locks body scroll, sets `inert` on `<main>`/`<footer>` while open (background removed from keyboard
+and assistive-technology interaction), and returns focus to the trigger on Close/Escape (navigation
+links simply close); project rows use `aria-expanded`/`aria-controls`; architecture diagrams are
+pointer-clickable SVG schematics (`role="img"` summary) with equivalent keyboard-operable stepper
+buttons (desktop) and list buttons (mobile) plus an `aria-live="polite"` readout; copy feedback uses
+a dedicated `aria-live` status span; the theme toggle's accessible name contains its visible label.
 
 ## Verification
 

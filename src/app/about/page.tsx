@@ -12,6 +12,12 @@ export const metadata: Metadata = {
   title: "About",
   description:
     "Background, education, engineering principles, and technical toolkit of Maharnish.",
+  openGraph: {
+    title: "About | Maharnish",
+    description:
+      "Beyond the product: why cybersecurity, how Maharnish thinks about security engineering, principles, and toolkit.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
+  },
 };
 
 const PROSE_SECTIONS = [

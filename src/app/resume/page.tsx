@@ -12,6 +12,12 @@ import {
 export const metadata: Metadata = {
   title: "Résumé",
   description: "Print-friendly engineering résumé overview.",
+  openGraph: {
+    title: "Résumé | Maharnish",
+    description:
+      "Karanam Maharnish — Cybersecurity Engineering Student. Education, projects, and technical skills.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
+  },
 };
 
 export default function ResumePage() {
