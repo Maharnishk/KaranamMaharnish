@@ -33,6 +33,7 @@ export function SiteHeader() {
 
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -45,6 +46,21 @@ export function SiteHeader() {
       if (e.key === "Escape") {
         setMenuOpen(false);
         triggerRef.current?.focus();
+        return;
+      }
+      if (e.key !== "Tab" || !dialogRef.current) return;
+      const focusable = dialogRef.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled])'
+      );
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!first || !last) return;
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
       }
     };
 
@@ -84,7 +100,7 @@ export function SiteHeader() {
                     key={item.href}
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`type-meta transition-colors ${
+                    className={`type-nav inline-flex min-h-9 items-center transition-colors ${
                       active
                         ? "text-signal underline underline-offset-4"
                         : "text-ink-secondary hover:text-ink"
@@ -104,7 +120,7 @@ export function SiteHeader() {
               onClick={() => (menuOpen ? closeMenu() : setMenuOpen(true))}
               aria-expanded={menuOpen}
               aria-controls="global-index-menu"
-              className="type-meta border border-ink px-3 py-1.5 text-ink transition-colors duration-150 hover:bg-ink hover:text-canvas"
+              className="type-nav inline-flex min-h-9 items-center border border-ink px-3 py-1.5 text-ink transition-colors duration-150 hover:bg-ink hover:text-canvas"
             >
               {menuOpen ? "Close" : "Index"}
             </button>
@@ -114,6 +130,7 @@ export function SiteHeader() {
 
       {menuOpen && (
         <div
+          ref={dialogRef}
           id="global-index-menu"
           role="dialog"
           aria-modal="true"
@@ -128,7 +145,7 @@ export function SiteHeader() {
               ref={closeRef}
               type="button"
               onClick={closeMenu}
-              className="type-meta spec-inverted-border border px-3 py-1.5 transition-opacity hover:opacity-75"
+              className="type-nav spec-inverted-border inline-flex min-h-9 items-center border px-3 py-1.5 transition-opacity hover:opacity-75"
             >
               Close [Esc]
             </button>
@@ -144,7 +161,7 @@ export function SiteHeader() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  onClick={closeMenu}
+                  onClick={() => setMenuOpen(false)}
                   aria-current={active ? "page" : undefined}
                   className="spec-inverted-border flex items-baseline justify-between gap-6 border-b py-3 font-display text-[clamp(2rem,5.2vw,4.25rem)] leading-[0.98] transition-opacity hover:opacity-70"
                 >

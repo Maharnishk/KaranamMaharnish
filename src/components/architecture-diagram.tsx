@@ -278,7 +278,7 @@ export function ArchitectureDiagram({
               }`}
             >
               <span
-                className={`block font-mono text-xs ${
+                className={`block font-mono text-[13px] ${
                   selected ? "text-signal" : "text-ink-muted"
                 }`}
               >

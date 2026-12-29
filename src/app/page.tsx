@@ -36,19 +36,19 @@ export default function HomePage() {
             <div className="mt-6 flex flex-wrap gap-2.5">
               <Link
                 href="/work"
-                className="type-meta border border-signal bg-signal px-4 py-2.5 text-canvas transition-colors hover:bg-transparent hover:text-signal"
+                className="type-nav border border-signal bg-signal px-4 py-2.5 text-canvas transition-colors hover:bg-transparent hover:text-signal"
               >
                 Selected Work
               </Link>
               <Link
                 href="/resume"
-                className="type-meta border border-ink px-4 py-2.5 text-ink transition-colors hover:bg-ink hover:text-canvas"
+                className="type-nav border border-ink px-4 py-2.5 text-ink transition-colors hover:bg-ink hover:text-canvas"
               >
                 Résumé
               </Link>
               <Link
                 href="/contact"
-                className="type-meta border border-hairline-strong px-4 py-2.5 text-ink-secondary transition-colors hover:border-ink hover:text-ink"
+                className="type-nav border border-hairline-strong px-4 py-2.5 text-ink-secondary transition-colors hover:border-ink hover:text-ink"
               >
                 Contact
               </Link>

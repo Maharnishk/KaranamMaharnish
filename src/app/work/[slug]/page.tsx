@@ -127,9 +127,9 @@ export default async function CaseStudyPage({
               <a
                 key={section.key}
                 href={`#${section.key}`}
-                className="flex items-baseline gap-2.5 text-xs text-ink-secondary transition-colors hover:text-ink"
+                className="flex min-h-9 items-center gap-2.5 text-[13px] text-ink-secondary transition-colors hover:text-ink"
               >
-                <span className="font-mono text-[11px] text-ink-muted">
+                <span className="font-mono text-xs text-ink-muted">
                   {section.num}
                 </span>
                 <span>{section.title}</span>

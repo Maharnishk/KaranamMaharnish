@@ -39,6 +39,8 @@ export const metadata: Metadata = {
     "B.Tech Cyber Security student focused on software engineering, cybersecurity, secure systems engineering, and open-source development.",
 };
 
+const THEME_INIT = `try{var t=window.localStorage.getItem("maharnish-theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t}}catch(e){}`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -49,6 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${instrumentSerif.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable} h-full`}
     >
       <body className="min-h-full flex flex-col">
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>

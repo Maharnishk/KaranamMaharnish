@@ -86,7 +86,7 @@ export function ProjectIndex({
                   <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-hairline pt-4">
                     <Link
                       href={`/work/${project.slug}`}
-                      className="type-meta text-ink underline underline-offset-4 hover:text-signal"
+                      className="type-nav text-ink underline underline-offset-4 hover:text-signal"
                     >
                       Read Case Study ↗
                     </Link>
@@ -95,7 +95,7 @@ export function ProjectIndex({
                         href={project.repoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="type-meta text-ink-secondary hover:text-ink"
+                        className="type-nav text-ink-secondary hover:text-ink"
                       >
                         Repository ↗
                       </a>

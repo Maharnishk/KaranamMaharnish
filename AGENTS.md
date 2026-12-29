@@ -20,11 +20,16 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 Personal portfolio for **Maharnish**, a B.Tech Cyber Security student pursuing software engineering, cybersecurity, secure systems engineering, and open-source development.
 
-### Creative Direction (Approved Phase 1)
-- Concept: **The Annotated Specification**
+### Creative Direction (Approved — Refined Prototype C)
+- Concept: **The Annotated Specification / The Experimental Engineer** — editorial neo-brutalism, Swiss architectural precision, monumental Instrument Serif type, square corners, thin hairlines, expandable project index, interactive SVG architecture diagrams, inverted polarity sections, full-screen Index navigation.
 - Balance: **40% Minimalist Engineering · 25% Cybersecurity Identity · 35% Experimental Design**
-- Theme polarity: **Dark-first graphite**, secondary **warm archival light** theme
-- Never fabricate personal facts, projects, metrics, testimonials, or achievements. Use explicit `[PLACEHOLDER]` markers for unprovided data.
+- Theme polarity: **Warm archival light default** (`#F5F3EE` canvas, `#141413` ink, `#1D5E4C` accent), **graphite dark alternative** (`#0D0F10` canvas, `#58B89C` accent). Stored preference (`maharnish-theme`) is applied pre-paint by a small parser-blocking inline script at the top of `<body>` in `src/app/layout.tsx` (hash documented in `docs/architecture.md` for a future CSP); light is the no-JS/first-visit default.
+- Never fabricate personal facts, projects, metrics, testimonials, or achievements. Use explicit `[PLACEHOLDER]` markers for unprovided data. Demonstration content stays explicitly labelled until Phase 4.
+
+### Current Architecture (Phase 3 complete)
+- Next.js App Router, React Server Components by default; small Client Component islands only: `site-header` (Index dialog + focus trap), `theme-toggle`, `project-index`, `architecture-diagram`, `copy-email-button`, `print-button`.
+- Routes: `/`, `/work`, `/work/[slug]`, `/writing`, `/writing/[slug]`, `/about`, `/now`, `/resume`, `/contact`. Content is typed local data in `src/content/` (`site.ts`, `projects.ts`, `writing.ts`) with domain types in `src/lib/types.ts`. No MDX, CMS, database, auth, or contact backend. Prototype routes were removed; production must never depend on them.
+- Theme tokens and motion/print rules live in `src/app/globals.css`; security headers in `next.config.ts` (no CSP yet — see `docs/architecture.md` for the hash-based plan).
 
 ### Engineering & Workflow Rules (Lightweight P-Stack Integration)
 Global P-Stack skills live at `C:\Users\ASUS\.agents\skills\` (do not modify). Only apply compatible workflows; Cursor-specific helpers (`deslop`, `control-ui`, `control-cli`) and `docs/harness/antigravity.md` are unavailable here.

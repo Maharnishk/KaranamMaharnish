@@ -1,103 +1,94 @@
-# Architecture & Design System — Phase 1
+# Architecture — Maharnish Portfolio (Phase 3)
 
-Status: **Provisional** (pending Phase 2 visual prototype review)
-Direction: **The Annotated Specification** (40% Minimalist Engineering · 25% Cybersecurity Identity · 35% Experimental Design)
-Polarity: **Dark-first graphite** (default) · **Warm archival light** (secondary)
+Status: **Phase 3 core complete.** Direction: refined Prototype C, "The Experimental Engineer"
+(40% minimalist engineering · 25% cybersecurity identity · 35% experimental design).
+Theme: **warm archival light default**, graphite dark alternative.
 
-## 1. Directory Structure
+## Routes
+
+| Route | Kind | Notes |
+|---|---|---|
+| `/` | Static | Monumental hero, expandable `ProjectIndex`, inverted disciplines band, Now, contact CTA |
+| `/work` | Static | Editorial archive over `PROJECTS` |
+| `/work/[slug]` | SSG | 10-section case-study layout; `notFound()` for unknown slugs |
+| `/writing` | Static | Index over `WRITING_ENTRIES` |
+| `/writing/[slug]` | SSG | Typed block renderer (paragraph/heading/code/figure + references); `notFound()` |
+| `/about` | Static | Intro, principles, education, experience, goals |
+| `/now` | Static | Content-driven `updatedAt` + items |
+| `/resume` | Static | Print stylesheet; PDF link only when `resumePdfUrl` is supplied |
+| `/contact` | Static | Zero-backend: email display + copy button, optional social links (`href` when supplied) |
+
+Prototype routes (`/prototypes/*`) were removed in Phase 3 and must not exist in production.
+
+## Structure
 
 ```text
-portfolio/
-├── AGENTS.md                 # Next.js managed rules + lightweight P-Stack rules
-├── docs/
-│   └── architecture.md       # This document (architecture, tokens, Phase 2 briefs)
-├── next.config.ts            # cacheComponents, partialPrefetching, security headers
-├── tsconfig.json             # strict + noUncheckedIndexedAccess + noImplicitOverride
-└── src/
-    ├── app/
-    │   ├── globals.css       # Design tokens, fluid type scale, focus & reduced-motion
-    │   ├── layout.tsx        # Fonts, dark-first root, skip link, shared shell
-    │   ├── page.tsx          # Home (unlocked pending Phase 2 prototypes)
-    │   ├── work/
-    │   │   ├── page.tsx      # Selected Work ledger & Open Source
-    │   │   └── [slug]/page.tsx # Structured engineering case study (SSG)
-    │   ├── writing/page.tsx  # Technical writing & research index
-    │   ├── about/page.tsx    # Bio, experience, education
-    │   ├── now/page.tsx      # Standalone Now route
-    │   ├── resume/page.tsx   # Standalone Résumé route
-    │   └── contact/page.tsx  # Standalone zero-backend Contact route
-    ├── components/
-    │   ├── site-header.tsx   # Server Component navigation bar
-    │   ├── site-footer.tsx   # Server Component footer
-    │   └── theme-toggle.tsx  # Isolated Client Component (dark/light switch)
-    ├── content/
-    │   └── site.ts           # Provisional [PLACEHOLDER] profile data
-    └── lib/
-        └── types.ts          # Domain types for case studies, writing, profile
+src/
+├── app/
+│   ├── layout.tsx        # Fonts, metadata, skip link, theme-init script, header/footer shell
+│   ├── globals.css       # Design tokens, type utilities, motion, print rules
+│   ├── page.tsx          # Homepage (Server Component)
+│   ├── work/, writing/, about/, now/, resume/, contact/
+├── components/
+│   ├── site-header.tsx     # Client: quick links, full-screen Index dialog (focus trap, Esc, scroll lock)
+│   ├── theme-toggle.tsx    # Client: theme switch + localStorage persistence
+│   ├── project-index.tsx   # Client: expandable rows (aria-expanded/controls)
+│   ├── architecture-diagram.tsx # Client: desktop SVG + mobile vertical flow, aria-live readout
+│   ├── copy-email-button.tsx, print-button.tsx  # Client islands
+│   └── site-footer.tsx     # Server
+├── content/  site.ts, projects.ts, writing.ts   # Typed local data; [PLACEHOLDER] until Phase 4
+└── lib/types.ts          # Domain types (projects, case-study sections, article blocks, profile)
 ```
 
-## 2. Server vs. Client Component Boundaries
+Server Components by default; Client Components only where interaction requires state.
+No MDX, CMS, database, auth, analytics, or contact backend. Dependencies: `next`, `react`, `react-dom` only.
 
-- **Server Components (default):** Root layout, header, footer, every route page, case study prose, ledger markup, static metadata.
-- **Client Components (minimal islands):** Currently only `ThemeToggle` (`src/components/theme-toggle.tsx`). Future justified islands: case-study margin-annotation sync, interactive SVG architecture inspector, and deferred `⌘K` command palette.
+## Design tokens (`src/app/globals.css`)
 
-## 3. Content Architecture
-
-- Local, version-controlled TypeScript data (`src/content/`) in Phase 1.
-- Defer MDX/Zod tooling until Phase 4 when real multi-page case studies and essays justify the extra dependencies.
-- Zero external CMS, database, authentication, or backend API.
-
-## 4. Provisional Design System
-
-| Token Group | Dark Graphite (default) | Warm Archival Light |
+| Token | Light (default) | Dark |
 |---|---|---|
-| Canvas / Raised / Inset | `#0D0F10` / `#141719` / `#090A0B` | `#F5F3EE` / `#ECE9E1` / `#E3DFD5` |
-| Hairline / Strong Border | `#262B2E` / `#3B4246` | `#D2CDC1` / `#9B9588` |
-| Ink Primary / Secondary / Muted | `#ECEEF0` / `#A1A9B0` / `#7B848C` | `#141413` / `#4B4942` / `#66635A` |
-| Signal Accent / Warn | `#58B89C` / `#D9A05B` | `#1D5E4C` / `#8F4F14` |
+| Canvas | `#F5F3EE` | `#0D0F10` |
+| Ink | `#141413` | `#ECEEF0` |
+| Accent | `#1D5E4C` | `#58B89C` |
+| Hairline | `#D2CDC1` | `#262B2E` |
 
-- **Typography (3 families, minimal weights via `next/font/google`):**
-  - Display: `Instrument Serif` (`400`, normal + italic)
-  - Body/UI: `IBM Plex Sans` (`400`, `500`, `600`)
-  - Monospace: `IBM Plex Mono` (`400`, `500`)
-- **Breakpoints:** Default mobile-first (`< 640px`), `sm` (`640px`), `md` (`768px`), `lg` (`1024px`), `xl` (`1280px`), max container `88rem`.
-- **Motion:** Native CSS transitions (`140ms` / `240ms` / `420ms`, `cubic-bezier(0.22, 1, 0.36, 1)`). Global `prefers-reduced-motion: reduce` collapses animations and transitions to instant state changes.
+Fonts: Instrument Serif (display), IBM Plex Sans (body), IBM Plex Mono (technical) via `next/font/google`.
+`.type-meta` (0.75rem) is for decorative annotations/metadata; `.type-nav` (0.8125rem, min-height 36px
+targets) is for interactive navigation and essential controls. `prefers-reduced-motion` disables entry
+animations/transitions globally. Print rules hide header/footer/`.no-print` on `/resume`.
 
-## 5. Security Headers & CSP Compatibility
+## Theme initialization
 
-Applied in `next.config.ts`:
-- `X-Content-Type-Options: nosniff`
-- `Referrer-Policy: strict-origin-when-cross-origin`
-- `X-Frame-Options: DENY`
-- `Cross-Origin-Opener-Policy: same-origin`
-- `Permissions-Policy: camera=(), microphone=(), geolocation=(), browsing-topics=()`
-- `poweredByHeader: false`
+`src/app/layout.tsx` renders a small parser-blocking inline script as the first element in `<body>`
+(before all content; the head stylesheet already blocks rendering) that reads
+`localStorage["maharnish-theme"]` in try/catch, accepts only `light`/`dark`, and sets
+`document.documentElement.dataset.theme` before first paint — eliminating the persisted-dark flash.
+(`next/script` `beforeInteractive` was rejected: under Turbopack it only queues into `__next_s` for the
+client runtime, which is not a pre-paint guarantee. Verified in the prerendered HTML: the raw script
+sits immediately after `<body>`, before the header.)
+Server-rendered default is `light`; `suppressHydrationWarning` is set on `<html>`, and `ThemeToggle`
+syncs its state from the applied theme on mount.
 
-**Future CSP strategy (Vercel + Next.js static rendering):**
-- Avoid runtime nonce-based CSP unless dynamic SSR per request is introduced, because nonces disable static CDN caching on Vercel.
-- Prefer a strict static CSP once final asset/font/script behavior is locked in Phase 5 (`default-src 'self'`, `img-src 'self' data:`, `font-src 'self'`, `object-src 'none'`, `frame-ancestors 'none'`, `base-uri 'self'`), avoiding `dangerouslySetInnerHTML`. Note: theme persistence via `localStorage` should use an external or framework-safe approach rather than an unhashed inline script if strict `script-src` is enforced.
+CSP note: no CSP header is set yet. The script content is deterministic; its SHA-256 hash is
+`sha256-TfnAAvG4maqDsIbpN9uCf+FIMp0zkKkvGX7aU1tWilM=`. A future restrictive CSP should allow this
+hash in `script-src` instead of `'unsafe-inline'`. If the script text changes, recompute the hash.
 
-## 6. Testing & Deployment Strategy
+## Security headers (`next.config.ts`)
 
-- **Static checks:** `npm run typecheck`, `npm run lint`, `npm run build`.
-- **Phase 5 verification:** `axe-core` WCAG 2.2 AA audit, keyboard traversal, responsive sweep (`375px`, `768px`, `1280px`, `1440px`), Lighthouse Core Web Vitals, `npm audit`, and response-header inspection.
-- **Deployment:** Git/GitHub → Vercel preview deployments on branches, production on approved `main` only.
+`X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`,
+`X-Frame-Options: DENY`, `Cross-Origin-Opener-Policy: same-origin`,
+`Permissions-Policy: camera=(), microphone=(), geolocation=(), browsing-topics=()`,
+`poweredByHeader: false`. No CSP yet (see above) — verify compatibility before adding one.
 
-## 7. Phase 2 Homepage Prototype Briefs (Unlocked)
+## Accessibility notes
 
-Three genuinely distinct compositions within *The Annotated Specification* to prototype and compare in a real browser during Phase 2:
+Skip-to-content link; active-route `aria-current`; Index dialog traps Tab/Shift+Tab, closes on Escape,
+locks body scroll, returns focus to the trigger on Close/Escape (navigation links simply close);
+project rows use `aria-expanded`/`aria-controls`; diagram nodes are keyboard-operable buttons with an
+`aria-live="polite"` readout and a text-equivalent mobile layout; copy feedback uses `aria-live`.
 
-### Prototype A — Editorial & Architectural Composition
-- **Structure:** Asymmetric 35/65 left-rail monograph on desktop; sticky compact index header on mobile.
-- **Spatial feel:** Generous negative space, continuous hairline column divider, editorial rhythm anchored by `Instrument Serif` display proportions.
-- **Interaction:** Hover/focus on Selected Work rows updates a quiet schematic preview and margin note inside the left rail; inline `[fig. n]` callouts expand smoothly on click/tap.
+## Verification
 
-### Prototype B — Technical Systems-Inspired Composition
-- **Structure:** Full-width architectural hairline grid forming crisp functional quadrants; top breadcrumb index (`maharnish / index`) with view switcher (`Ledger` vs. `Topology`).
-- **Spatial feel:** Disciplined engineering specification sheet with `IBM Plex Mono` identifiers (`SYS-01`, `SEC-02`) and a tabular Selected Work ledger.
-- **Interaction:** Interactive inline SVG domain-to-project topology map (with accessible list fallback); selecting a node highlights connected engineering domains and opens a side spec drawer.
-
-### Prototype C — Experimental Typography-Driven Composition
-- **Structure:** Unconventional vertical scale composition with oversized fluid `Instrument Serif` titles spanning the canvas, punctuated by micro-sized monospace coordinate markers and a single archival-light contrast band.
-- **Spatial feel:** High tension between monumental display type, tight engineering annotations, and intentional asymmetric whitespace.
-- **Interaction:** Expandable kinetic work index rows that reflow surrounding whitespace in place to reveal thesis, stack, and a live micro-diagram preview; mobile adapts cleanly to tap-driven accordions.
+`npm run typecheck && npm run lint && npm run build`, then serve production
+(`npm run start`) and check routes, 404s (unknown slug, `/prototypes/*`), and headers.
+Browser/responsive/keyboard checks not covered by CI are listed in `README.md`.

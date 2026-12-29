@@ -16,7 +16,7 @@ export function ThemeToggle() {
   const [theme, setTheme] = useState<Theme>("light");
 
   useEffect(() => {
-    // Hydrate stored preference after mount to avoid SSR mismatch and inline CSP scripts.
+    // Theme is applied pre-paint by the theme-init script in the root layout; sync state here.
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved === "dark" || saved === "light") {
@@ -52,7 +52,7 @@ export function ThemeToggle() {
       onClick={handleToggle}
       aria-pressed={theme === "dark"}
       aria-label={`Switch to ${theme === "light" ? "graphite dark" : "warm archival light"} theme`}
-      className="type-meta inline-flex items-center gap-2 border border-hairline px-2.5 py-1.5 text-ink-secondary transition-colors duration-150 hover:border-ink hover:text-ink"
+      className="type-nav inline-flex min-h-9 items-center gap-2 border border-hairline px-2.5 py-1.5 text-ink-secondary transition-colors duration-150 hover:border-ink hover:text-ink"
     >
       <span
         aria-hidden="true"
