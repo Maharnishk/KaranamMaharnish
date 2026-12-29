@@ -3,34 +3,10 @@
 /*
  * Provisional Design System — "The Annotated Specification"
  * 40% Minimalist Engineering · 25% Cybersecurity Identity · 35% Experimental Design
- * Default polarity: Dark-first graphite. Secondary: Warm archival light.
+ * Default polarity: Warm archival light. Alternative: Graphite dark.
  */
 
 :root,
-[data-theme="dark"] {
-  color-scheme: dark;
-
-  /* Surfaces */
-  --surface-canvas: #0d0f10;
-  --surface-raised: #141719;
-  --surface-inset: #090a0b;
-
-  /* Structural hairlines */
-  --border-hairline: #262b2e;
-  --border-strong: #3b4246;
-
-  /* Ink */
-  --ink-primary: #eceef0;
-  --ink-secondary: #a1a9b0;
-  --ink-muted: #7b848c;
-
-  /* Signal accents (desaturated, non-neon) */
-  --accent-signal: #58b89c;
-  --accent-signal-soft: rgba(88, 184, 156, 0.12);
-  --accent-warn: #d9a05b;
-  --focus-ring: #58b89c;
-}
-
 [data-theme="light"] {
   color-scheme: light;
 
@@ -53,6 +29,30 @@
   --accent-signal-soft: rgba(29, 94, 76, 0.1);
   --accent-warn: #8f4f14;
   --focus-ring: #1d5e4c;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --surface-canvas: #0d0f10;
+  --surface-raised: #141719;
+  --surface-inset: #090a0b;
+
+  /* Structural hairlines */
+  --border-hairline: #262b2e;
+  --border-strong: #3b4246;
+
+  /* Ink */
+  --ink-primary: #eceef0;
+  --ink-secondary: #a1a9b0;
+  --ink-muted: #7b848c;
+
+  /* Signal accents (desaturated, non-neon) */
+  --accent-signal: #58b89c;
+  --accent-signal-soft: rgba(88, 184, 156, 0.12);
+  --accent-warn: #d9a05b;
+  --focus-ring: #58b89c;
 }
 
 :root {

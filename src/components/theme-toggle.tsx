@@ -2,39 +2,66 @@
 
 import { useEffect, useState } from "react";
 
-type Theme = "dark" | "light";
+type Theme = "light" | "dark";
 
+const STORAGE_KEY = "maharnish-theme";
 const THEME_EVENT = "portfolio:theme-change";
 
+function readTheme(): Theme {
+  if (typeof document === "undefined") return "light";
+  return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+}
+
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>("dark");
+  const [theme, setTheme] = useState<Theme>("light");
 
   useEffect(() => {
-    const sync = () => {
-      const current =
-        document.documentElement.dataset.theme === "light" ? "light" : "dark";
-      setTheme(current);
-    };
+    // Hydrate stored preference after mount to avoid SSR mismatch and inline CSP scripts.
+    try {
+      const saved = window.localStorage.getItem(STORAGE_KEY);
+      if (saved === "dark" || saved === "light") {
+        document.documentElement.dataset.theme = saved;
+      }
+    } catch {
+      // Ignore storage access errors in restricted browsing contexts.
+    }
+
+    const sync = () => setTheme(readTheme());
     sync();
     window.addEventListener(THEME_EVENT, sync);
     return () => window.removeEventListener(THEME_EVENT, sync);
   }, []);
 
   function handleToggle() {
-    const next: Theme = theme === "dark" ? "light" : "dark";
+    const next: Theme = theme === "light" ? "dark" : "light";
     document.documentElement.dataset.theme = next;
+    try {
+      window.localStorage.setItem(STORAGE_KEY, next);
+    } catch {
+      // Ignore storage write errors.
+    }
     setTheme(next);
     window.dispatchEvent(new Event(THEME_EVENT));
   }
+
+  const nextLabel = theme === "light" ? "Dark" : "Light";
 
   return (
     <button
       type="button"
       onClick={handleToggle}
-      aria-label={`Switch to ${theme === "dark" ? "light archival" : "dark graphite"} theme`}
-      className="type-meta border border-hairline px-2.5 py-1 text-ink-secondary transition-colors duration-150 hover:border-hairline-strong hover:text-ink"
+      aria-pressed={theme === "dark"}
+      aria-label={`Switch to ${theme === "light" ? "graphite dark" : "warm archival light"} theme`}
+      className="type-meta inline-flex items-center gap-2 border border-hairline px-2.5 py-1.5 text-ink-secondary transition-colors duration-150 hover:border-ink hover:text-ink"
     >
-      {theme === "dark" ? "Theme: Dark" : "Theme: Light"}
+      <span
+        aria-hidden="true"
+        className={`inline-block h-1.5 w-1.5 border border-current ${
+          theme === "dark" ? "bg-signal border-signal" : "bg-ink border-ink"
+        }`}
+      />
+      <span>{theme === "light" ? "Light" : "Dark"}</span>
+      <span className="sr-only">(click for {nextLabel} mode)</span>
     </button>
   );
 }
