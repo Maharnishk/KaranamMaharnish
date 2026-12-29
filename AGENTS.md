@@ -15,3 +15,23 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Project Context — Maharnish Digital Portfolio
+
+Personal portfolio for **Maharnish**, a B.Tech Cyber Security student pursuing software engineering, cybersecurity, secure systems engineering, and open-source development.
+
+### Creative Direction (Approved Phase 1)
+- Concept: **The Annotated Specification**
+- Balance: **40% Minimalist Engineering · 25% Cybersecurity Identity · 35% Experimental Design**
+- Theme polarity: **Dark-first graphite**, secondary **warm archival light** theme
+- Never fabricate personal facts, projects, metrics, testimonials, or achievements. Use explicit `[PLACEHOLDER]` markers for unprovided data.
+
+### Engineering & Workflow Rules (Lightweight P-Stack Integration)
+Global P-Stack skills live at `C:\Users\ASUS\.agents\skills\` (do not modify). Only apply compatible workflows; Cursor-specific helpers (`deslop`, `control-ui`, `control-cli`) and `docs/harness/antigravity.md` are unavailable here.
+
+- **Minimalism (`principle-laziness-protocol`, `principle-subtract-before-you-add`):** Prefer native CSS, semantic HTML, and Server Components. Add dependencies only for immediate, justified requirements.
+- **Types & Boundaries (`principle-type-system-discipline`, `principle-boundary-discipline`):** Keep `strict: true` and `noUncheckedIndexedAccess: true`. Validate content/data at boundaries; keep UI components pure.
+- **Verification (`principle-prove-it-works`):** Verify with `npm run typecheck`, `npm run lint`, `npm run build`, and real runtime checks—never fabricate results.
+- **Prose (`unslop`, `technical-writing`):** Keep docs, commits, and case studies crisp, direct, and free of filler.
+- **Antigravity Tool Mapping:** Use `invoke_subagent` only when isolation genuinely helps, `ask_question` for design forks, and browser/DevTools checks in place of `control-ui`. Manually review diffs before committing in place of `deslop`.
+- **Phase Gating:** Require explicit user approval before advancing phases, making major architectural changes, or deploying to Vercel.
