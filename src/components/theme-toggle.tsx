@@ -1,16 +1,30 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type Theme = "dark" | "light";
+
+const THEME_EVENT = "portfolio:theme-change";
 
 export function ThemeToggle() {
   const [theme, setTheme] = useState<Theme>("dark");
 
+  useEffect(() => {
+    const sync = () => {
+      const current =
+        document.documentElement.dataset.theme === "light" ? "light" : "dark";
+      setTheme(current);
+    };
+    sync();
+    window.addEventListener(THEME_EVENT, sync);
+    return () => window.removeEventListener(THEME_EVENT, sync);
+  }, []);
+
   function handleToggle() {
     const next: Theme = theme === "dark" ? "light" : "dark";
-    setTheme(next);
     document.documentElement.dataset.theme = next;
+    setTheme(next);
+    window.dispatchEvent(new Event(THEME_EVENT));
   }
 
   return (
