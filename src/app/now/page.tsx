@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "Now",
   description: "Current projects, learning areas, and ongoing research notes.",
   openGraph: {
-    title: "Now | Maharnish",
+    title: "Now | Karanam Maharnish",
     description:
       "In progress: ORBITAL and reclaim, current learning, and areas of exploration.",
     images: [{ url: "/og-image.png", width: 1200, height: 630 }],

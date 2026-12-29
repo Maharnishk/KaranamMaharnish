@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title: "Résumé",
   description: "Print-friendly engineering résumé overview.",
   openGraph: {
-    title: "Résumé | Maharnish",
+    title: "Résumé | Karanam Maharnish",
     description:
       "Karanam Maharnish — Cybersecurity Engineering Student. Education, projects, and technical skills.",
     images: [{ url: "/og-image.png", width: 1200, height: 630 }],

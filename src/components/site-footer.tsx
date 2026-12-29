@@ -15,7 +15,7 @@ export function SiteFooter() {
       <div className="arch-container flex flex-col gap-5 py-8 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="type-meta text-ink">
-            {SITE_PROFILE.name}{" "}
+            {SITE_PROFILE.fullName}{" "}
             <span className="text-ink-muted">/ {SITE_PROFILE.specLabel}</span>
           </p>
           <p className="mt-1.5 text-xs text-ink-muted">{SITE_PROFILE.role}</p>

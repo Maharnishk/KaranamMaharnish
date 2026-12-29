@@ -145,7 +145,7 @@ export function SiteHeader() {
         >
           <div className="mx-auto flex w-full max-w-[96rem] items-center justify-between gap-4">
             <span className="type-meta spec-inverted-muted">
-              Navigation Index · {SITE_PROFILE.specLabel}
+              Navigation Index · {SITE_PROFILE.fullName}
             </span>
             <button
               ref={closeRef}

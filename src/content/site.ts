@@ -14,12 +14,12 @@ import type {
 export const SITE_PROFILE: SiteProfile = {
   name: "Maharnish",
   fullName: "Karanam Maharnish",
-  monogram: "Maharnish",
+  monogram: "Karanam Maharnish",
   specLabel: "Spec-01",
   role: "Cybersecurity Engineering Student",
   positioningHeadline: "security is an engineering problem.",
   statement:
-    "I'm Maharnish, a cybersecurity student driven by curiosity about how systems work, why they fail, and how they can be engineered to withstand failure. I explore security through software development, systems architecture, networks, open source, and emerging technologies.",
+    "I'm Karanam Maharnish, a cybersecurity student driven by curiosity about how systems work, why they fail, and how they can be engineered to withstand failure. I explore security through software development, systems architecture, networks, open source, and emerging technologies.",
   availability:
     "Open to internships, open-source collaborations, and research collaborations",
   email: "iammaharnish@gmail.com",
@@ -75,7 +75,7 @@ export const FOCUS_DISCIPLINES: readonly FocusDiscipline[] = [
 
 export const ABOUT_CONTENT = {
   intro:
-    "I'm Maharnish, a cybersecurity engineering student pursuing a B.Tech in Cyber Security at S.R.M University, with an expected graduation in 2028.",
+    "I'm Karanam Maharnish, a cybersecurity engineering student pursuing a B.Tech in Cyber Security at S.R.M University, with an expected graduation in 2028.",
   whyCybersecurity: [
     "We live in a world that is constantly building. New software, products, and technologies are emerging at an extraordinary pace. But alongside the people building these systems, we need people who take responsibility for securing them.",
     "I believe technological progress should never come at the expense of individual privacy, security, or trust. Protecting the people behind the technology should be a fundamental engineering responsibility, not an afterthought.",

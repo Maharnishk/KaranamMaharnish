@@ -1,4 +1,4 @@
-# Maharnish — Digital Portfolio
+# Karanam Maharnish — Digital Portfolio
 
 Personal portfolio for Maharnish, a B.Tech Cyber Security student pursuing software engineering,
 cybersecurity, secure systems engineering, and open-source development.

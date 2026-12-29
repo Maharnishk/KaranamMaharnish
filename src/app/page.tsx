@@ -36,8 +36,15 @@ export default function HomePage() {
 
         <div className="mt-8 grid grid-cols-1 gap-8 lg:mt-10 lg:grid-cols-12 lg:items-end lg:gap-10">
           <div className="spec-enter lg:col-span-8">
-            <h1 className="font-display text-[clamp(3.8rem,10.8vw,9.2rem)] leading-[0.86] tracking-[-0.03em] text-ink">
-              {SITE_PROFILE.name}
+            <h1
+              aria-label={SITE_PROFILE.fullName}
+              className="font-display text-[clamp(3.8rem,10.8vw,9.2rem)] leading-[0.86] tracking-[-0.03em] text-ink"
+            >
+              {SITE_PROFILE.fullName.split(" ").map((word) => (
+                <span key={word} className="block" aria-hidden="true">
+                  {word}
+                </span>
+              ))}
             </h1>
             <p className="mt-3 font-display text-[clamp(1.7rem,3.4vw,3.1rem)] italic leading-[1.04] text-ink-secondary">
               {SITE_PROFILE.positioningHeadline}

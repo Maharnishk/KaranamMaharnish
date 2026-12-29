@@ -11,11 +11,11 @@ import {
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Background, education, engineering principles, and technical toolkit of Maharnish.",
+    "Background, education, engineering principles, and technical toolkit of Karanam Maharnish.",
   openGraph: {
-    title: "About | Maharnish",
+    title: "About | Karanam Maharnish",
     description:
-      "Beyond the product: why cybersecurity, how Maharnish thinks about security engineering, principles, and toolkit.",
+      "Beyond the product: why cybersecurity, how Karanam Maharnish thinks about security engineering, principles, and toolkit.",
     images: [{ url: "/og-image.png", width: 1200, height: 630 }],
   },
 };

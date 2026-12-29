@@ -37,18 +37,18 @@ export const metadata: Metadata = {
   // Until then absolute URLs (sitemap, OG) stay unconfigured rather than wrong.
   ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
   title: {
-    default: "Maharnish — Cybersecurity Engineering Student",
-    template: "%s | Maharnish",
+    default: "Karanam Maharnish — Cybersecurity Engineering Student",
+    template: "%s | Karanam Maharnish",
   },
   description:
-    "Maharnish is a cybersecurity engineering student exploring security engineering, software, systems, and AI security through independent projects. Security is an engineering problem.",
+    "Karanam Maharnish is a cybersecurity engineering student exploring security engineering, software, systems, and AI security through independent projects. Security is an engineering problem.",
   authors: [{ name: "Karanam Maharnish", url: "https://github.com/Maharnishk" }],
-  applicationName: "Maharnish Portfolio",
+  applicationName: "Karanam Maharnish Portfolio",
   openGraph: {
     type: "website",
-    siteName: "Maharnish",
+    siteName: "Karanam Maharnish",
     locale: "en_US",
-    title: "Maharnish — Cybersecurity Engineering Student",
+    title: "Karanam Maharnish — Cybersecurity Engineering Student",
     description:
       "Cybersecurity engineering student exploring security engineering, software, systems, and AI security. Security is an engineering problem.",
     images: [
@@ -56,13 +56,13 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Maharnish — security is an engineering problem.",
+        alt: "Karanam Maharnish — security is an engineering problem.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Maharnish — Cybersecurity Engineering Student",
+    title: "Karanam Maharnish — Cybersecurity Engineering Student",
     description:
       "Cybersecurity engineering student exploring security engineering, software, systems, and AI security. Security is an engineering problem.",
     images: ["/og-image.png"],

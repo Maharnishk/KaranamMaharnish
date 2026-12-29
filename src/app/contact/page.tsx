@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description:
     "Zero-backend contact channels, direct email, and public profiles.",
   openGraph: {
-    title: "Contact | Maharnish",
+    title: "Contact | Karanam Maharnish",
     description:
       "Let's connect: internships, open-source collaborations, and research discussions around cybersecurity, software, and systems engineering.",
     images: [{ url: "/og-image.png", width: 1200, height: 630 }],
