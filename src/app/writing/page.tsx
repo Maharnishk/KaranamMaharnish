@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { WRITING_ENTRIES, estimateReadingMinutes } from "@/content/writing";
 
 export const metadata: Metadata = {
@@ -9,6 +10,10 @@ export const metadata: Metadata = {
 };
 
 export default function WritingPage() {
+  // Unpublished at launch: route stays unavailable until entries exist.
+  if (WRITING_ENTRIES.length === 0) {
+    notFound();
+  }
   return (
     <section className="arch-container py-12 sm:py-16">
       <div className="border-b border-hairline pb-8">
@@ -16,8 +21,7 @@ export default function WritingPage() {
         <h1 className="type-display mt-3 text-ink">Writing &amp; Research</h1>
         <p className="mt-5 max-w-[var(--measure-prose)] text-base leading-relaxed text-ink-secondary">
           Long-form technical notes, architecture write-ups, and cybersecurity
-          research. No fabricated articles—the template below validates the
-          reading layout ahead of Phase 4.
+          research.
         </p>
       </div>
 

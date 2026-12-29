@@ -56,13 +56,10 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="spec-line mt-10 grid grid-cols-1 gap-2 border-t border-hairline pt-4 sm:grid-cols-3 sm:items-center">
+        <div className="spec-line mt-10 grid grid-cols-1 gap-2 border-t border-hairline pt-4 sm:grid-cols-2 sm:items-center">
           <span className="type-meta text-ink-muted">{SITE_PROFILE.role}</span>
-          <span className="type-meta text-ink-muted sm:text-center">
-            {SITE_PROFILE.location}
-          </span>
           <span className="type-meta text-ink-muted sm:text-right">
-            Phase 3 · Placeholder Data
+            B.Tech — Cyber Security · S.R.M University · Expected 2028
           </span>
         </div>
       </section>
@@ -95,7 +92,7 @@ export default function HomePage() {
           <h2 className="type-meta spec-inverted-muted">
             [02.DISCIPLINES] — Engineering Axes
           </h2>
-          <div className="mt-10 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3">
             {FOCUS_DISCIPLINES.map((area) => (
               <div
                 key={area.index}
@@ -124,7 +121,7 @@ export default function HomePage() {
         <div className="lg:col-span-5">
           <h2 className="type-meta text-signal">[03.NOW]</h2>
           <p className="mt-3 font-display text-[clamp(2.4rem,4.8vw,4rem)] leading-[0.95] text-ink">
-            In active <span className="italic">study.</span>
+            In <span className="italic">progress.</span>
           </p>
           <p className="mt-3 type-meta text-ink-muted">
             Updated {NOW_DATA.updatedAt}

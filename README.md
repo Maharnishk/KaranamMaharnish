@@ -9,9 +9,11 @@ IBM Plex Sans body type, IBM Plex Mono technical type.
 
 ## Status
 
-Phase 3 (production core) is complete structurally. All personal content is still
-`[PLACEHOLDER]`/template data in `src/content/` — real biography, projects, contact details, and
-the résumé PDF arrive in Phase 4. Nothing here should be read as a real accomplishment yet.
+Phase 4 personal content is integrated: real profile, four projects with case studies
+(ORBITAL, reclaim, PhishDec, SteganoTool), contact details, and web résumé. Writing is
+hidden at launch (no published articles; routes 404). A downloadable résumé PDF does not
+exist yet — use Print (browser print-to-PDF). Open verification items are tracked in
+`docs/content-review.md`.
 
 ## Stack
 
@@ -58,11 +60,12 @@ horizontal overflow; console errors.
 
 ## Content organization
 
-Edit `src/content/site.ts` (profile, disciplines, education, experience, Now), `projects.ts`
-(case studies + diagrams), and `writing.ts` (article blocks) — components render from these typed
-records. Replace `[PLACEHOLDER]` markers only with verified facts (Phase 4). Set
-`SITE_PROFILE.resumePdfUrl` once a real résumé PDF exists under `public/`, and social `href`s on
-`SITE_PROFILE.socialLinks` when real profiles are supplied; unset fields render as plain text.
+Edit `src/content/site.ts` (profile, disciplines, about, skills, education, Now), `projects.ts`
+(case studies + conceptual diagrams), and `writing.ts` (article blocks; empty = hidden) —
+components render from these typed records. Optional case-study sections may be omitted and are
+skipped in rendering. Set `SITE_PROFILE.resumePdfUrl` once a real résumé PDF exists under
+`public/`. Unconfirmed credentials/participation items live in `docs/content-review.md`, not
+on the site.
 
 ## Theme
 

@@ -1,10 +1,6 @@
-export type ProjectDomain =
-  | "Cybersecurity"
-  | "Systems"
-  | "Software Engineering"
-  | "Open Source";
+export type ProjectDomain = string;
 
-export type ProjectStatus = "Active" | "Completed" | "Prototype" | "Template";
+export type ProjectStatus = string;
 
 export interface ArchitectureNode {
   id: string;
@@ -26,16 +22,16 @@ export interface ArchitectureDiagramData {
 }
 
 export interface ProjectCaseStudySections {
-  overview: string;
-  problem: string;
-  motivation: string;
-  architecture: string;
-  decisions: string;
-  challenges: string;
-  securityConsiderations: string;
-  testingAndVerification: string;
-  outcomes: string;
-  lessonsLearned: string;
+  overview?: string;
+  problem?: string;
+  motivation?: string;
+  architecture?: string;
+  decisions?: string;
+  challenges?: string;
+  securityConsiderations?: string;
+  testingAndVerification?: string;
+  outcomes?: string;
+  lessonsLearned?: string;
 }
 
 export interface ProjectEntry {
@@ -44,7 +40,7 @@ export interface ProjectEntry {
   title: string;
   domain: ProjectDomain;
   domains: readonly ProjectDomain[];
-  year: string;
+  year?: string;
   status: ProjectStatus;
   featured: boolean;
   thesis: string;
@@ -84,7 +80,16 @@ export interface EducationEntry {
   period: string;
   degree: string;
   institution: string;
-  notes: string;
+  notes?: string;
+  cgpa?: string;
+}
+
+export interface SkillGroup {
+  index: string;
+  title: string;
+  independent: readonly string[];
+  assisted: readonly string[];
+  learning: readonly string[];
 }
 
 export interface ExperienceEntry {
@@ -102,14 +107,16 @@ export interface SocialLink {
 
 export interface SiteProfile {
   name: string;
+  fullName: string;
   monogram: string;
   specLabel: string;
   role: string;
-  location: string;
+  location?: string;
   positioningHeadline: string;
   statement: string;
   availability: string;
   email: string;
+  resumeSummary: string;
   resumePdfUrl?: string;
   socialLinks: readonly SocialLink[];
 }

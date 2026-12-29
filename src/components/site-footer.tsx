@@ -3,7 +3,6 @@ import { SITE_PROFILE } from "@/content/site";
 
 const FOOTER_LINKS = [
   { href: "/work", label: "Work" },
-  { href: "/writing", label: "Writing" },
   { href: "/about", label: "About" },
   { href: "/now", label: "Now" },
   { href: "/resume", label: "Résumé" },

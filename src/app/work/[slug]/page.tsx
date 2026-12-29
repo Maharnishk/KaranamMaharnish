@@ -53,7 +53,8 @@ export default async function CaseStudyPage({
           ← Back to Work Index
         </Link>
         <span className="type-meta text-ink-muted">
-          {project.code} · {project.status} · {project.year}
+          {project.code} · {project.status}
+          {project.year ? ` · ${project.year}` : ""}
         </span>
       </div>
 
@@ -78,7 +79,7 @@ export default async function CaseStudyPage({
             <div>
               <dt className="type-meta text-ink-muted">Links</dt>
               <dd className="mt-1 flex flex-wrap gap-4 text-xs">
-                {project.repoUrl ? (
+                {project.repoUrl && (
                   <a
                     href={project.repoUrl}
                     target="_blank"
@@ -87,10 +88,8 @@ export default async function CaseStudyPage({
                   >
                     Repository ↗
                   </a>
-                ) : (
-                  <span className="text-ink-muted">Repo [PLACEHOLDER]</span>
                 )}
-                {project.liveUrl ? (
+                {project.liveUrl && (
                   <a
                     href={project.liveUrl}
                     target="_blank"
@@ -99,8 +98,6 @@ export default async function CaseStudyPage({
                   >
                     Live Demo ↗
                   </a>
-                ) : (
-                  <span className="text-ink-muted">Demo [PLACEHOLDER]</span>
                 )}
               </dd>
             </div>
@@ -123,7 +120,7 @@ export default async function CaseStudyPage({
         <aside className="hidden lg:sticky lg:top-20 lg:col-span-3 lg:block lg:self-start">
           <p className="type-meta text-signal">Sections</p>
           <nav aria-label="Case study sections" className="mt-4 space-y-2">
-            {SECTION_DEFS.map((section) => (
+            {SECTION_DEFS.filter((section) => project.sections[section.key]).map((section) => (
               <a
                 key={section.key}
                 href={`#${section.key}`}
@@ -139,7 +136,7 @@ export default async function CaseStudyPage({
         </aside>
 
         <div className="space-y-10 lg:col-span-9">
-          {SECTION_DEFS.map((section) => (
+          {SECTION_DEFS.filter((section) => project.sections[section.key]).map((section) => (
             <section
               key={section.key}
               id={section.key}

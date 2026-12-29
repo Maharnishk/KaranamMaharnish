@@ -54,7 +54,9 @@ export function ProjectIndex({
                 <span className="type-meta text-ink-secondary">
                   {project.domain}
                 </span>
-                <span className="type-meta text-ink-muted">{project.year}</span>
+                {project.year && (
+                  <span className="type-meta text-ink-muted">{project.year}</span>
+                )}
                 <span
                   aria-hidden="true"
                   className="type-meta w-4 text-right text-signal"
@@ -90,7 +92,7 @@ export function ProjectIndex({
                     >
                       Read Case Study ↗
                     </Link>
-                    {project.repoUrl ? (
+                    {project.repoUrl && (
                       <a
                         href={project.repoUrl}
                         target="_blank"
@@ -99,10 +101,6 @@ export function ProjectIndex({
                       >
                         Repository ↗
                       </a>
-                    ) : (
-                      <span className="type-meta text-ink-muted">
-                        Repo [PLACEHOLDER]
-                      </span>
                     )}
                   </div>
                 </div>
@@ -119,9 +117,9 @@ export function ProjectIndex({
                         Case Study Structure
                       </p>
                       <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
-                        Full engineering write-up template covering problem
-                        statement, architecture decisions, security
-                        considerations, testing, and lessons learned.
+                        Full engineering write-up covering problem statement,
+                        architecture decisions, security considerations,
+                        testing, and lessons learned.
                       </p>
                       <p className="mt-4 type-meta text-ink-muted">
                         Domains: {project.domains.join(" · ")}

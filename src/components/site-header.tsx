@@ -15,11 +15,10 @@ const QUICK_LINKS = [
 const INDEX_LINKS = [
   { href: "/", num: "00", label: "Home" },
   { href: "/work", num: "01", label: "Selected Work" },
-  { href: "/writing", num: "02", label: "Writing & Research" },
-  { href: "/about", num: "03", label: "About" },
-  { href: "/now", num: "04", label: "Now" },
-  { href: "/resume", num: "05", label: "Résumé" },
-  { href: "/contact", num: "06", label: "Contact" },
+  { href: "/about", num: "02", label: "About" },
+  { href: "/now", num: "03", label: "Now" },
+  { href: "/resume", num: "04", label: "Résumé" },
+  { href: "/contact", num: "05", label: "Contact" },
 ] as const;
 
 function isActiveRoute(pathname: string, href: string): boolean {

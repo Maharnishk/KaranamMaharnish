@@ -12,9 +12,9 @@ export default function NowPage() {
     <section className="arch-container py-12 sm:py-16">
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <p className="type-meta text-signal">[04.NOW] — Living Snapshot</p>
+          <p className="type-meta text-signal">[03.NOW] — Living Snapshot</p>
           <h1 className="type-display mt-3 text-ink">
-            In active <span className="italic">study.</span>
+            In <span className="italic">progress.</span>
           </h1>
           <p className="mt-5 text-base leading-relaxed text-ink-secondary">
             {NOW_DATA.summary}

@@ -13,16 +13,21 @@ export default function ContactPage() {
     <section className="arch-container py-12 sm:py-16">
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <p className="type-meta text-signal">[06.CONTACT] — Zero-Backend</p>
+          <p className="type-meta text-signal">[05.CONTACT] — Zero-Backend</p>
           <h1 className="type-display mt-3 text-ink">
-            Start a <span className="italic">conversation.</span>
+            Let&apos;s <span className="italic">connect.</span>
           </h1>
+          <p className="mt-3 font-display text-2xl italic leading-snug text-ink-secondary">
+            Meaningful engineering begins with a conversation.
+          </p>
           <p className="mt-5 max-w-[44ch] text-base leading-relaxed text-ink-secondary">
+            I&apos;m open to internship opportunities, open-source
+            collaborations, research discussions and conversations around
+            cybersecurity, software and systems engineering.
+          </p>
+          <p className="mt-5 max-w-[44ch] text-sm leading-relaxed text-ink-muted">
             Direct email and public engineering profiles only. No contact form
             backend, no database, and no third-party tracking.
-          </p>
-          <p className="mt-4 type-meta text-signal">
-            {SITE_PROFILE.availability}
           </p>
         </div>
 
@@ -31,7 +36,14 @@ export default function ContactPage() {
             <div className="flex flex-col gap-3 py-6 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <dt className="type-meta text-ink-muted">Email</dt>
-                <dd className="mt-1 text-base text-ink">{SITE_PROFILE.email}</dd>
+                <dd className="mt-1 text-base">
+                  <a
+                    href={`mailto:${SITE_PROFILE.email}`}
+                    className="text-ink underline underline-offset-4 hover:text-signal"
+                  >
+                    {SITE_PROFILE.email}
+                  </a>
+                </dd>
               </div>
               <CopyEmailButton email={SITE_PROFILE.email} />
             </div>

@@ -1,6 +1,6 @@
 # Architecture — Maharnish Portfolio (Phase 3)
 
-Status: **Phase 3 core complete.** Direction: refined Prototype C, "The Experimental Engineer"
+Status: **Phase 4 content integrated.** Direction: refined Prototype C, "The Experimental Engineer"
 (40% minimalist engineering · 25% cybersecurity identity · 35% experimental design).
 Theme: **warm archival light default**, graphite dark alternative.
 
@@ -11,8 +11,8 @@ Theme: **warm archival light default**, graphite dark alternative.
 | `/` | Static | Monumental hero, expandable `ProjectIndex`, inverted disciplines band, Now, contact CTA |
 | `/work` | Static | Editorial archive over `PROJECTS` |
 | `/work/[slug]` | SSG | 10-section case-study layout; `notFound()` for unknown slugs |
-| `/writing` | Static | Index over `WRITING_ENTRIES` |
-| `/writing/[slug]` | SSG | Typed block renderer (paragraph/heading/code/figure + references); `notFound()` |
+| `/writing` | — | **Hidden at launch:** returns 404 while `WRITING_ENTRIES` is empty; absent from all navigation |
+| `/writing/[slug]` | — | Typed block renderer preserved for future articles; 404 for every slug while unpublished |
 | `/about` | Static | Intro, principles, education, experience, goals |
 | `/now` | Static | Content-driven `updatedAt` + items |
 | `/resume` | Static | Print stylesheet; PDF link only when `resumePdfUrl` is supplied |

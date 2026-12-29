@@ -15,9 +15,8 @@ export default function WorkPage() {
         <p className="type-meta text-signal">[01.WORK] — Engineering Archive</p>
         <h1 className="type-display mt-3 text-ink">Selected Work</h1>
         <p className="mt-5 max-w-[var(--measure-prose)] text-base leading-relaxed text-ink-secondary">
-          Expand any entry to preview its thesis, stack, and interactive trust
-          boundary diagram, or open its dedicated case study. Records below are
-          explicitly marked template placeholders awaiting Phase 4 content.
+          Expand any entry to preview its thesis, stack, and interactive
+          architecture diagram, or open its dedicated case study.
         </p>
       </div>
 
