@@ -177,7 +177,118 @@ body {
 .type-meta {
   font-family: var(--font-mono);
   font-size: var(--text-meta);
-  line-height: 1.4;
+  line-height: 1.45;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+/* Editorial neo-brutalist motion primitives (GPU-only transform/opacity) */
+@keyframes specFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes specDrawLine {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.spec-enter {
+  animation: specFadeUp 300ms var(--ease-architectural) both;
+}
+
+.spec-enter-delay {
+  animation: specFadeUp 320ms var(--ease-architectural) 80ms both;
+}
+
+.spec-line {
+  transform-origin: left center;
+  animation: specDrawLine 360ms var(--ease-architectural) both;
+}
+
+.spec-expand {
+  animation: specFadeUp 220ms var(--ease-architectural) both;
+}
+
+.spec-kinetic-row {
+  transition:
+    padding-left 280ms var(--ease-architectural),
+    background-color 220ms var(--ease-architectural);
+}
+
+.spec-kinetic-row:hover,
+.spec-kinetic-row[data-expanded="true"] {
+  padding-left: clamp(0.5rem, 1.8vw, 1.5rem);
+}
+
+/* Theme-aware polarity inversion band (core Prototype C signature) */
+.spec-inverted {
+  background-color: #141413;
+  color: #f5f3ee;
+}
+
+[data-theme="dark"] .spec-inverted {
+  background-color: #ece9e1;
+  color: #141413;
+}
+
+.spec-inverted-muted {
+  color: rgba(245, 243, 238, 0.72);
+}
+
+[data-theme="dark"] .spec-inverted-muted {
+  color: rgba(20, 20, 19, 0.72);
+}
+
+.spec-inverted-border {
+  border-color: rgba(245, 243, 238, 0.24);
+}
+
+[data-theme="dark"] .spec-inverted-border {
+  border-color: rgba(20, 20, 19, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spec-enter,
+  .spec-enter-delay,
+  .spec-line,
+  .spec-expand {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .spec-kinetic-row {
+    transition: none !important;
+  }
+}
+
+/* Clean print stylesheet for /resume */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  body,
+  html {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  a {
+    color: #000000 !important;
+    text-decoration: none !important;
+  }
 }
